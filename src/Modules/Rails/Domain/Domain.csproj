@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AOOSpykherTech.Finance.OpenBankingNG.Modules.Rails.Domain</RootNamespace>
+    <AssemblyName>AOOSpykherTech.Finance.OpenBankingNG.Modules.Rails.Domain</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Core\Core.csproj" />
+  </ItemGroup>
+</Project>

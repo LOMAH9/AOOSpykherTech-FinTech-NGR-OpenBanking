@@ -1,0 +1,9 @@
+{
+  "allowedLocations": {
+    "type": "Array",
+    "metadata": {
+      "displayName": "Allowed Locations",
+      "description": "The list of allowed locations for resources."
+    }
+  }
+}

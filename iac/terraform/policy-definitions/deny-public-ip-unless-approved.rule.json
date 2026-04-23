@@ -1,0 +1,28 @@
+{
+  "if": {
+    "allOf": [
+      {
+        "field": "type",
+        "in": [
+          "Microsoft.Network/publicIPAddresses",
+          "Microsoft.Network/networkInterfaces"
+        ]
+      },
+      {
+        "anyOf": [
+          {
+            "field": "tags['edgeApproved']",
+            "exists": "false"
+          },
+          {
+            "field": "tags['edgeApproved']",
+            "notEquals": "true"
+          }
+        ]
+      }
+    ]
+  },
+  "then": {
+    "effect": "deny"
+  }
+}

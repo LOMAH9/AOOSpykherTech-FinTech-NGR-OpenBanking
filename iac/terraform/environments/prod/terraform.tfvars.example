@@ -1,0 +1,31 @@
+subscription_id                = "00000000-0000-0000-0000-000000000000"
+tenant_id                      = "00000000-0000-0000-0000-000000000000"
+location                       = "westeurope"
+organization                   = "aoo"
+platform                       = "obng"
+environment                    = "prod"
+location_short                 = "weu"
+owner                          = "platform-security@bank.example"
+cost_center                    = "FIN-OB-001"
+allowed_locations              = ["westeurope", "uksouth"]
+action_group_emails            = ["soc@bank.example", "sre@bank.example"]
+existing_sql_server_resource_id = "/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.Sql/servers/<server>"
+
+builtin_policy_definition_ids = {
+  enforce_https_only                = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  deny_storage_public_network       = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  deny_kv_public_network            = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  deny_cosmos_public_network        = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_diagnostic_settings       = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_managed_identity          = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  enforce_storage_secure_transfer   = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  enforce_kv_soft_delete_purge      = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  enforce_min_tls_appservice        = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  enforce_min_tls_storage           = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_nsg_on_subnets            = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_private_endpoint_storage  = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_private_endpoint_keyvault = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  require_private_endpoint_cosmosdb = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  restrict_resource_types           = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+  restrict_skus                     = "/providers/Microsoft.Authorization/policyDefinitions/<id>"
+}

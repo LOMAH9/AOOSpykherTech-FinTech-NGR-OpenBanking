@@ -1,0 +1,17 @@
+{
+  "if": {
+    "allOf": [
+      {
+        "field": "location",
+        "notIn": "[parameters('allowedLocations')]"
+      },
+      {
+        "field": "type",
+        "notEquals": "Microsoft.AzureActiveDirectory/b2cDirectories"
+      }
+    ]
+  },
+  "then": {
+    "effect": "deny"
+  }
+}

@@ -1,0 +1,55 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+bin/
+obj/
+.bin/
+.obj/
+artifacts/
+
+# Azure Functions worker extensions build output
+.we/
+
+# Azure Functions temp/preprocessed files
+.tmp-*.xml
+.tmp-*.log
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Azure Functions local settings
+local.settings.json
+
+# Node / Frontend
+node_modules/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# Dotnet publish
+publish/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

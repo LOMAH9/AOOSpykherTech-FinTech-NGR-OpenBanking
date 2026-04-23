@@ -1,0 +1,25 @@
+{
+  "if": {
+    "anyOf": [
+      {
+        "field": "tags['environment']",
+        "exists": "false"
+      },
+      {
+        "field": "tags['dataClassification']",
+        "exists": "false"
+      },
+      {
+        "field": "tags['owner']",
+        "exists": "false"
+      },
+      {
+        "field": "tags['costCenter']",
+        "exists": "false"
+      }
+    ]
+  },
+  "then": {
+    "effect": "deny"
+  }
+}

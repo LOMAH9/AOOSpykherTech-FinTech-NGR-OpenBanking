@@ -1,0 +1,9 @@
+{
+  "name": "openbanking-ng-frontend",
+  "private": true,
+  "workspaces": [
+    "admin-portal-web",
+    "partner-merchant-web",
+    "partner-merchant-mobile"
+  ]
+}

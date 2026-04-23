@@ -1,0 +1,7 @@
+Produce text for an AI prompt for the follow up:
+"Build an interactive dashboard for Nigerian Fintech market with 2024-2033 projections, segment breakdowns for payments lending insurtech, top 10 startups, and CAGR visualizations". Prompt should be comprehensive and ready to be pasted into Claude coding agent for execution, in Visual Studio Code.
+
+
+
+
+

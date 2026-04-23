@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Partner Merchant Mobile",
+    "slug": "partner-merchant-mobile",
+    "scheme": "obngpartner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.aoospykhertech.obng.partner"
+    },
+    "android": {
+      "package": "com.aoospykhertech.obng.partner"
+    }
+  }
+}

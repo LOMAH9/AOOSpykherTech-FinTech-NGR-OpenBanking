@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nigerian Fintech Market Intelligence 2024–2033</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/font/lucide.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* === THEME TOKENS === */
+:root[data-theme="dark"] {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2236;
+  --bg-card-hover: #1e2944;
+  --border: rgba(255,255,255,0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --accent-green: #10b981;
+  --accent-blue: #3b82f6;
+  --accent-orange: #f59e0b;
+  --accent-purple: #8b5cf6;
+  --accent-red: #ef4444;
+  --accent-teal: #06b6d4;
+  --chart-grid: rgba(255,255,255,0.05);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+:root[data-theme="light"] {
+  --bg-primary: #f0f4f8;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --border: rgba(0,0,0,0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent-green: #059669;
+  --accent-blue: #2563eb;
+  --accent-orange: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-red: #dc2626;
+  --accent-teal: #0891b2;
+  --chart-grid: rgba(0,0,0,0.05);
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* === RESET & BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* === HEADER === */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.header-subtitle { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+.badge-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(16,185,129,0.15); color: var(--accent-green);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.badge-live::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-green);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-meta { font-size: 0.75rem; color: var(--text-muted); }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--text-primary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: all 0.2s ease;
+}
+.theme-toggle:hover { background: var(--bg-card-hover); transform: scale(1.05); }
+
+/* === MAIN CONTAINER === */
+.dashboard { max-width: 1440px; margin: 0 auto; padding: 24px 32px 48px; }
+
+/* === KPI STRIP === */
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default; position: relative; overflow: hidden;
+}
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--kpi-color, var(--accent-green));
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.kpi-value {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.75rem;
+  font-weight: 700; color: var(--kpi-color, var(--accent-green));
+  display: flex; align-items: center; gap: 6px;
+}
+.kpi-arrow { font-size: 0.9rem; }
+.kpi-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
+.kpi-sublabel { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+/* === SECTION TITLES === */
+.section-title {
+  font-size: 1rem; font-weight: 600; color: var(--text-primary);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.section-title .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent-green); display: inline-block;
+}
+
+/* === CARD WRAPPER === */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px; margin-bottom: 24px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* === CHART CONTAINERS === */
+.chart-container { position: relative; width: 100%; }
+.chart-row { display: grid; gap: 24px; margin-bottom: 24px; }
+.chart-row-2col { grid-template-columns: 3fr 2fr; }
+.chart-row-2col-even { grid-template-columns: 1fr 1fr; }
+
+/* === YEAR RANGE SLIDER === */
+.range-wrapper {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; padding: 12px 16px;
+  background: var(--bg-secondary); border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.range-wrapper label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+.range-wrapper input[type="range"] { flex: 1; accent-color: var(--accent-green); cursor: pointer; }
+.range-value {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+  color: var(--accent-green); font-weight: 600; min-width: 100px; text-align: center;
+}
+
+/* === TABLE === */
+.table-wrapper { overflow-x: auto; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+thead th {
+  background: var(--bg-secondary); color: var(--text-secondary);
+  padding: 12px 16px; text-align: left; font-weight: 600;
+  border-bottom: 2px solid var(--border); cursor: pointer;
+  -webkit-user-select: none; user-select: none; white-space: nowrap; transition: color 0.2s;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+}
+thead th:hover { color: var(--text-primary); }
+thead th .sort-arrow { margin-left: 4px; opacity: 0.5; }
+thead th.active .sort-arrow { opacity: 1; color: var(--accent-green); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s ease; }
+tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+:root[data-theme="light"] tbody tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+tbody tr:hover { background: var(--bg-card-hover); }
+tbody td { padding: 12px 16px; color: var(--text-primary); }
+.company-name { font-weight: 600; }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.badge-unicorn { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
+.badge-acquired { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
+.badge-seriesc { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+.badge-seriesb { background: rgba(6,182,212,0.15); color: var(--accent-teal); }
+.badge-latestage { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+.segment-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 6px;
+  font-size: 0.7rem; background: rgba(59,130,246,0.1); color: var(--accent-blue);
+}
+
+/* === CONTEXT STAT CARDS === */
+.context-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+}
+.context-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  border-top: 3px solid var(--ctx-color, var(--accent-green));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.context-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.context-icon { font-size: 1.5rem; color: var(--ctx-color, var(--accent-green)); margin-bottom: 8px; }
+.context-value {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.4rem;
+  font-weight: 700; color: var(--text-primary);
+}
+.context-label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; margin-top: 4px; }
+.context-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+
+/* =========================================================
+   OPPORTUNITY RADAR — TABS, TOGGLES, GLOW, INFO BUBBLES
+   ========================================================= */
+
+/* --- Tab bar --- */
+.radar-tabs {
+  display: flex; gap: 4px; margin-bottom: 16px;
+  background: var(--bg-secondary); border-radius: 10px;
+  padding: 4px; border: 1px solid var(--border);
+}
+.radar-tab {
+  flex: 1; padding: 8px 12px; border: none; border-radius: 8px;
+  background: transparent; color: var(--text-muted);
+  font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.radar-tab:hover { color: var(--text-secondary); background: var(--bg-card-hover); }
+.radar-tab.active {
+  background: var(--bg-card); color: var(--accent-teal);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.radar-tab i { font-size: 0.85rem; }
+
+/* --- Dataset toggle strip --- */
+.dataset-toggles {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 45px;
+}
+.ds-toggle {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 0.68rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: transparent; color: var(--text-muted);
+  transition: all 0.2s ease; user-select: none;
+}
+.ds-toggle .ds-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  transition: all 0.2s ease; flex-shrink: 0;
+}
+.ds-toggle.active {
+  border-color: var(--ds-color);
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--ds-color) 10%, transparent);
+}
+.ds-toggle.active .ds-dot { background: var(--ds-color); box-shadow: 0 0 6px var(--ds-color); }
+.ds-toggle:not(.active) .ds-dot { background: var(--text-muted); opacity: 0.4; }
+.ds-toggle:hover { border-color: var(--text-secondary); }
+
+/* --- Chart panels --- */
+.radar-panel { display: none; }
+.radar-panel.active { display: block; }
+
+/* --- Radar chart wrapper with info overlay --- */
+.radar-chart-wrapper { position: relative; }
+.radar-info-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 10;
+}
+.info-icon-btn {
+  position: absolute; pointer-events: auto;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent-teal); color: #fff;
+  font-size: 9px; font-weight: 700; font-style: italic;
+  font-family: Georgia, serif;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 11;
+}
+.info-icon-btn:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 10px var(--accent-teal);
+}
+
+/* --- Speech bubble tooltip --- */
+.info-bubble {
+  position: absolute; z-index: 50;
+  width: 260px; padding: 12px 14px;
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  pointer-events: none; opacity: 0;
+  transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.info-bubble.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.info-bubble::before {
+  content: ''; position: absolute; width: 10px; height: 10px;
+  background: var(--bg-secondary); border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg); top: -6px; left: 24px;
+}
+.info-bubble-title {
+  font-size: 0.78rem; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+}
+.info-bubble-scores {
+  display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.info-bubble-score {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+  padding: 2px 6px; border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+}
+:root[data-theme="light"] .info-bubble-score { background: rgba(0,0,0,0.04); }
+.info-bubble-text {
+  font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5;
+}
+.info-bubble-urgency {
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
+  font-size: 0.68rem; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+}
+.urgency-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  display: inline-block; flex-shrink: 0;
+}
+
+/* --- Heat glow animation --- */
+@keyframes glowPulseRed {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(239,68,68,0.6), 0 0 20px 6px rgba(239,68,68,0.2); }
+  50% { box-shadow: 0 0 14px 4px rgba(239,68,68,0.9), 0 0 32px 10px rgba(239,68,68,0.35); }
+}
+@keyframes glowPulseOrange {
+  0%, 100% { box-shadow: 0 0 6px 2px rgba(245,158,11,0.5), 0 0 16px 4px rgba(245,158,11,0.15); }
+  50% { box-shadow: 0 0 12px 3px rgba(245,158,11,0.8), 0 0 26px 8px rgba(245,158,11,0.3); }
+}
+@keyframes glowPulseYellow {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(250,204,21,0.4), 0 0 12px 3px rgba(250,204,21,0.1); }
+  50% { box-shadow: 0 0 8px 2px rgba(250,204,21,0.65), 0 0 20px 6px rgba(250,204,21,0.2); }
+}
+.glow-marker {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  pointer-events: none; transform: translate(-50%, -50%);
+  z-index: 5;
+}
+.glow-red {
+  background: rgba(239,68,68,0.7);
+  animation: glowPulseRed 2s ease-in-out infinite;
+}
+.glow-orange {
+  background: rgba(245,158,11,0.6);
+  animation: glowPulseOrange 2.3s ease-in-out infinite;
+}
+.glow-yellow {
+  background: rgba(250,204,21,0.5);
+  animation: glowPulseYellow 2.6s ease-in-out infinite;
+}
+
+/* --- Glow legend --- */
+.glow-legend {
+  display: flex; gap: 14px; margin-top: 10px; justify-content: center;
+  flex-wrap: wrap;
+}
+.glow-legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.68rem; color: var(--text-muted); font-weight: 500;
+}
+.glow-legend-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.glow-legend-dot.red { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.6); }
+.glow-legend-dot.orange { background: #f59e0b; box-shadow: 0 0 6px rgba(245,158,11,0.5); }
+.glow-legend-dot.yellow { background: #facc15; box-shadow: 0 0 6px rgba(250,204,21,0.4); }
+
+/* === FOOTER === */
+.footer {
+  text-align: center; padding: 32px; margin-top: 16px;
+  border-top: 1px solid var(--border); color: var(--text-muted);
+  font-size: 0.72rem; line-height: 1.8;
+}
+.footer a { color: var(--accent-blue); text-decoration: none; }
+
+/* === RESPONSIVE === */
+@media (max-width: 1199px) {
+  .dashboard { padding: 20px 20px 40px; }
+  .header { padding: 14px 20px; }
+}
+@media (max-width: 768px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .chart-row-2col, .chart-row-2col-even { grid-template-columns: 1fr; }
+  .context-strip { grid-template-columns: repeat(2, 1fr); }
+  .header { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .header-right { width: 100%; justify-content: space-between; }
+  .header-title { font-size: 1.1rem; }
+  .kpi-value { font-size: 1.3rem; }
+  .radar-tabs { flex-wrap: wrap; }
+  .dataset-toggles { gap: 4px; }
+  .ds-toggle { font-size: 0.62rem; padding: 3px 7px; }
+  .info-bubble { width: 220px; }
+}
+@media (max-width: 480px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+  .context-strip { grid-template-columns: 1fr; }
+  .dashboard { padding: 12px 12px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- === HEADER === -->
+<header class="header">
+  <div class="header-left">
+    <div>
+      <div class="header-title">&#x1F1F3;&#x1F1EC; Nigerian Fintech Market Intelligence</div>
+      <div class="header-subtitle">2024–2033 Market Projections &amp; Opportunity Analysis</div>
+    </div>
+    <span class="badge-live">LIVE DATA</span>
+  </div>
+  <div class="header-right">
+    <span class="header-meta">Last updated: 2025</span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#x1F319;</button>
+  </div>
+</header>
+
+<!-- === DASHBOARD === -->
+<main class="dashboard">
+
+  <!-- KPI STRIP -->
+  <section class="kpi-strip">
+    <div class="kpi-card" style="--kpi-color: var(--accent-green);">
+      <div class="kpi-value"><span id="kpi1">$0</span> <span class="kpi-arrow">&#x2191;</span></div>
+      <div class="kpi-label">Market Size 2024</div>
+      <div class="kpi-sublabel">Actual</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color: var(--accent-blue);">
+      <div class="kpi-value"><span id="kpi2">$0</span> <span class="kpi-arrow">&#x2191;</span></div>
+      <div class="kpi-label">Projected 2033</div>
+      <div class="kpi-sublabel">+275% growth</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color: var(--accent-purple);">
+      <div class="kpi-value"><span id="kpi3">0%</span> <span class="kpi-arrow">&#x2191;</span></div>
+      <div class="kpi-label">Overall CAGR</div>
+      <div class="kpi-sublabel">2025–2033</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color: var(--accent-orange);">
+      <div class="kpi-value"><span id="kpi4">$0</span> <span class="kpi-arrow">&#x2191;</span></div>
+      <div class="kpi-label">2024 Funding</div>
+      <div class="kpi-sublabel">Nigeria only</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color: var(--accent-teal);">
+      <div class="kpi-value"><span id="kpi5">0%</span> <span class="kpi-arrow">&#x2191;</span></div>
+      <div class="kpi-label">Africa Deal Share</div>
+      <div class="kpi-sublabel">of continent</div>
+    </div>
+  </section>
+
+  <!-- CHART ROW 1: Market Growth Timeline -->
+  <section class="card">
+    <div class="section-title"><span class="dot"></span> Market Growth Timeline</div>
+    <div class="chart-container" style="height: 400px;">
+      <canvas id="timelineChart"></canvas>
+    </div>
+    <div class="range-wrapper">
+      <label>From:</label>
+      <input type="range" id="rangeFrom" min="0" max="14" value="0" step="1">
+      <label>To:</label>
+      <input type="range" id="rangeTo" min="0" max="14" value="14" step="1">
+      <span class="range-value" id="rangeLabel">2019 – 2033</span>
+    </div>
+  </section>
+
+  <!-- CHART ROW 2: Segments -->
+  <div class="chart-row chart-row-2col">
+    <section class="card">
+      <div class="section-title"><span class="dot" style="background: var(--accent-blue);"></span> Segment Market Share 2024</div>
+      <div class="chart-container" style="height: 360px;">
+        <canvas id="segmentShareChart"></canvas>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-title"><span class="dot" style="background: var(--accent-orange);"></span> Segment CAGR 2024–2033</div>
+      <div class="chart-container" style="height: 360px;">
+        <canvas id="segmentCagrChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- CHART ROW 3: Top 10 Startups Table -->
+  <section class="card">
+    <div class="section-title"><span class="dot" style="background: var(--accent-purple);"></span> Top 10 Nigerian Fintech Startups</div>
+    <div class="table-wrapper">
+      <table id="startupTable">
+        <thead>
+          <tr>
+            <th data-col="rank" class="active">Rank <span class="sort-arrow">&#9650;</span></th>
+            <th data-col="company">Company <span class="sort-arrow">&#9650;</span></th>
+            <th data-col="segment">Segment <span class="sort-arrow">&#9650;</span></th>
+            <th>Scale</th>
+            <th>Notable Fact</th>
+            <th data-col="stage">Stage <span class="sort-arrow">&#9650;</span></th>
+          </tr>
+        </thead>
+        <tbody id="startupTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHART ROW 4: ENHANCED Opportunity Radar (Tabbed) + Doughnut -->
+  <div class="chart-row chart-row-2col-even">
+    <section class="card" id="radarCard">
+      <div class="section-title"><span class="dot" style="background: var(--accent-teal);"></span> Opportunity Radar</div>
+
+      <!-- Tab bar -->
+      <div class="radar-tabs">
+        <button type="button" class="radar-tab active" data-tab="spider">
+          <i class="lucide lucide-radar"></i> Spider
+        </button>
+        <button type="button" class="radar-tab" data-tab="bar">
+          <i class="lucide lucide-bar-chart-3"></i> Bar Compare
+        </button>
+        <button type="button" class="radar-tab" data-tab="pie">
+          <i class="lucide lucide-pie-chart"></i> Pie Breakdown
+        </button>
+        <button type="button" class="radar-tab" data-tab="hbar">
+          <i class="lucide lucide-bar-chart-horizontal"></i> Ranked
+        </button>
+      </div>
+
+      <!-- Dataset toggles (for spider tab) -->
+      <div class="dataset-toggles" id="datasetToggles"></div>
+
+      <!-- SPIDER PANEL -->
+      <div class="radar-panel active" data-panel="spider">
+        <div class="radar-chart-wrapper">
+          <div class="chart-container" style="height: 400px;">
+            <canvas id="radarChart"></canvas>
+          </div>
+          <div class="radar-info-overlay" id="radarInfoOverlay"></div>
+        </div>
+        <div class="glow-legend">
+          <div class="glow-legend-item"><span class="glow-legend-dot red"></span> High urgency — act now</div>
+          <div class="glow-legend-item"><span class="glow-legend-dot orange"></span> Strong opportunity</div>
+          <div class="glow-legend-item"><span class="glow-legend-dot yellow"></span> Competitive / maturing</div>
+        </div>
+      </div>
+
+      <!-- BAR COMPARE PANEL -->
+      <div class="radar-panel" data-panel="bar">
+        <div class="chart-container" style="height: 420px;">
+          <canvas id="radarBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- PIE BREAKDOWN PANEL -->
+      <div class="radar-panel" data-panel="pie">
+        <div class="chart-container" style="height: 420px;">
+          <canvas id="radarPieChart"></canvas>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL BAR RANKED PANEL -->
+      <div class="radar-panel" data-panel="hbar">
+        <div class="chart-container" style="height: 420px;">
+          <canvas id="radarHbarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><span class="dot" style="background: var(--accent-orange);"></span> 2024 Market Composition</div>
+      <div class="chart-container" style="height: 400px;">
+        <canvas id="doughnutChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- CHART ROW 5: Context Stats -->
+  <section class="card">
+    <div class="section-title"><span class="dot" style="background: var(--accent-teal);"></span> Nigeria vs Africa — Market Context</div>
+    <div class="context-strip">
+      <div class="context-card" style="--ctx-color: var(--accent-blue);">
+        <div class="context-icon"><i class="lucide lucide-smartphone"></i></div>
+        <div class="context-value">87%</div>
+        <div class="context-label">Mobile Penetration</div>
+        <div class="context-desc">Driving digital payments and financial access across all demographics.</div>
+      </div>
+      <div class="context-card" style="--ctx-color: var(--accent-green);">
+        <div class="context-icon"><i class="lucide lucide-trending-up"></i></div>
+        <div class="context-value">47%</div>
+        <div class="context-label">Africa Deal Share</div>
+        <div class="context-desc">Nigeria leads the continent in number of fintech deals closed in 2024.</div>
+      </div>
+      <div class="context-card" style="--ctx-color: var(--accent-orange);">
+        <div class="context-icon"><i class="lucide lucide-dollar-sign"></i></div>
+        <div class="context-value">$410M</div>
+        <div class="context-label">2024 Funding Raised</div>
+        <div class="context-desc">Total venture capital deployed into Nigerian fintechs during 2024.</div>
+      </div>
+      <div class="context-card" style="--ctx-color: var(--accent-purple);">
+        <div class="context-icon"><i class="lucide lucide-users"></i></div>
+        <div class="context-value">64%</div>
+        <div class="context-label">Financial Inclusion</div>
+        <div class="context-desc">Up from 56% in 2020 — fintechs are the primary driver of inclusion growth.</div>
+      </div>
+      <div class="context-card" style="--ctx-color: var(--accent-teal);">
+        <div class="context-icon"><i class="lucide lucide-activity"></i></div>
+        <div class="context-value">108B</div>
+        <div class="context-label">Mobile Money Txns</div>
+        <div class="context-desc">108 billion transactions worth $1.68 trillion processed in 2024.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- === FOOTER === -->
+<footer class="footer">
+  <div>Sources: IMARC Group (2025) &middot; Tech in Africa (2025) &middot; LinkedIn Market Analysis &middot; CB Insights</div>
+  <div style="margin-top: 6px;">Built for investment analysis purposes — not financial advice.</div>
+</footer>
+
+<!-- === Info bubble template (one shared, repositioned on hover) === -->
+<div class="info-bubble" id="infoBubble">
+  <div class="info-bubble-title" id="infoBubbleTitle"></div>
+  <div class="info-bubble-scores" id="infoBubbleScores"></div>
+  <div class="info-bubble-text" id="infoBubbleText"></div>
+  <div class="info-bubble-urgency" id="infoBubbleUrgency"></div>
+</div>
+
+<script>
+// =====================================================================
+// DATA
+// =====================================================================
+const YEARS = [2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033];
+const MARKET_DATA = [533.25,618.94,718.35,833.80,975.42,1131.82,1311.05,1518.51,1762.23,2041.37,2365.25,2739.80,3174.50,3677.35,4244.54];
+
+const SEGMENTS = [
+  { name: 'Digital Payments',        size2024: 512,    cagr: 17.1, size2033: 2061 },
+  { name: 'Digital Lending / Credit', size2024: 241,   cagr: 18.4, size2033: 1098 },
+  { name: 'Blockchain / Crypto',      size2024: 109.82, cagr: 14.3, size2033: 340  },
+  { name: 'Insurtech',                size2024: 89,     cagr: 22.6, size2033: 576  },
+  { name: 'Wealthtech / Digital Inv.',size2024: 74,     cagr: 19.8, size2033: 396  },
+  { name: 'Regtech & Compliance',     size2024: 58,     cagr: 20.5, size2033: 320  },
+  { name: 'Embedded Finance / BaaS',  size2024: 48,     cagr: 24.1, size2033: 305  }
+];
+
+const STARTUPS = [
+  { rank:1,  company:'OPay',        segment:'Payments / Super App',     scale:'60M+ users',       fact:'Valued ~$3B, Fintech Co. of the Year',               stage:'Unicorn' },
+  { rank:2,  company:'Moniepoint',  segment:'B2B Payments / Banking',   scale:'10M+ businesses',  fact:'Raised $110M from Google & Visa; FT fastest-growing', stage:'Unicorn' },
+  { rank:3,  company:'Interswitch', segment:'Payments Infrastructure',  scale:'85M+ Verve cards', fact:'Top 10 Most Valuable African Brands 2024',            stage:'Late-stage' },
+  { rank:4,  company:'PalmPay',     segment:'Mobile Payments',          scale:'35M users',        fact:'FT fastest-growing Africa firms; 15M txns/day',       stage:'Series B+' },
+  { rank:5,  company:'Flutterwave', segment:'Cross-border Payments',    scale:'1M+ businesses',   fact:'Unicorn, pan-African rails',                          stage:'Unicorn' },
+  { rank:6,  company:'Paystack',    segment:'Payments API',             scale:'200K+ businesses', fact:'Acquired by Stripe 2020',                             stage:'Acquired' },
+  { rank:7,  company:'Kuda Bank',   segment:'Neobank',                  scale:'7M+ users',        fact:'"Bank of the free", digital-native challenger',       stage:'Series C' },
+  { rank:8,  company:'PiggyVest',   segment:'Wealthtech / Savings',     scale:'7M+ users',        fact:'Only African fintech in global Top 300 Wealthtech 2025', stage:'Series B' },
+  { rank:9,  company:'Carbon',      segment:'Digital Lending',          scale:'3M+ users',        fact:'Pioneer consumer digital credit in Nigeria',          stage:'Series B' },
+  { rank:10, company:'Moove',       segment:'Mobility Finance',         scale:'Fleet-scale',      fact:'Raised $110M; embedded vehicle finance',              stage:'Series B+' }
+];
+
+// === RADAR DATA — 8 opportunity segments, 6 datasets ===
+const RADAR_LABELS = ['SME Cashflow','Embedded Finance','Insurtech','Merchant Recon.','Credit Passport','Wealthtech','Digital Payments','Regtech'];
+
+const RADAR_DATASETS = {
+  opportunity:   { label: 'Opportunity Score',       data: [9.2, 8.8, 8.5, 8.1, 8.0, 7.5, 6.5, 7.8], color: '#10b981', icon: 'lucide-target' },
+  readiness:     { label: 'Market Readiness',        data: [7.5, 6.8, 6.2, 7.8, 5.5, 6.0, 9.5, 5.0], color: '#3b82f6', icon: 'lucide-check-circle' },
+  competition:   { label: 'Competition Intensity',   data: [4.0, 3.5, 2.8, 5.2, 3.0, 5.8, 9.2, 2.5], color: '#ef4444', icon: 'lucide-swords' },
+  investAttract: { label: 'Investment Attractiveness',data:[9.0, 8.5, 8.8, 7.5, 7.2, 6.5, 4.5, 8.0], color: '#f59e0b', icon: 'lucide-gem' },
+  regRisk:       { label: 'Regulatory Risk',         data: [4.5, 6.0, 7.5, 3.0, 7.0, 6.5, 5.5, 8.0], color: '#8b5cf6', icon: 'lucide-shield-alert' },
+  growthMomentum:{ label: 'Growth Momentum',         data: [8.5, 9.0, 8.0, 6.5, 7.0, 7.0, 7.5, 6.0], color: '#06b6d4', icon: 'lucide-rocket' }
+};
+
+// Which datasets are visible by default
+const RADAR_DS_VISIBILITY = {
+  opportunity: true, readiness: true, competition: false,
+  investAttract: false, regRisk: false, growthMomentum: false
+};
+
+// Urgency score per axis: (opportunity - competition). Higher = hotter.
+const URGENCY_SCORES = RADAR_DATASETS.opportunity.data.map((opp, i) => opp - RADAR_DATASETS.competition.data[i]);
+// [5.2, 5.3, 5.7, 2.9, 5.0, 1.7, -2.7, 5.3]
+
+// === INFO TOOLTIP EXPLANATIONS PER AXIS ===
+const RADAR_INFO = [
+  {
+    title: 'SME Cashflow / Working Capital',
+    text: 'Massive unmet demand — 40M+ Nigerian SMEs lack access to working capital. High mobile penetration enables digital lending, but few players have cracked the distribution model at scale. The gap between opportunity and competition makes this the single most attractive whitespace.',
+    urgency: 'high'
+  },
+  {
+    title: 'Embedded Finance / BaaS',
+    text: 'BaaS infrastructure is nascent in Nigeria. Banks are eager to partner but API readiness is limited. First-movers embedding financial services into commerce, logistics, and HR platforms will capture disproportionate value before larger players catch up.',
+    urgency: 'high'
+  },
+  {
+    title: 'Insurtech',
+    text: 'Insurance penetration is under 1% in Nigeria — one of the lowest globally for a major economy. Microinsurance via mobile has proven demand, but regulatory frameworks are still evolving. Highest potential CAGR (22.6%) of any segment, with virtually no competition.',
+    urgency: 'high'
+  },
+  {
+    title: 'Merchant Reconciliation',
+    text: 'Merchants using 3+ payment providers face daily reconciliation pain. High readiness due to existing digital payment rails, but growing competition from POS providers adding reconciliation features. A solid opportunity if you move fast.',
+    urgency: 'medium'
+  },
+  {
+    title: 'Credit Passport / Open Data',
+    text: 'Open banking regulation is early-stage in Nigeria. A portable credit identity would unlock cross-provider lending, but data infrastructure and consumer trust are still developing. High reward but requires patience and regulatory navigation.',
+    urgency: 'high'
+  },
+  {
+    title: 'Wealthtech / Retail Investing',
+    text: 'Growing middle class seeks investment products beyond basic savings. PiggyVest proved the model and inspired multiple competitors. Differentiation now requires unique asset classes (real estate fractions, commodities) or superior UX. Crowded but viable.',
+    urgency: 'medium'
+  },
+  {
+    title: 'Digital Payments',
+    text: 'The most mature fintech segment — extremely market-ready (9.5/10) but fiercely competitive (9.2/10). OPay, Moniepoint, Flutterwave, and Paystack dominate. New entrants must find a niche like B2B settlements, cross-border corridors, or underserved rural areas.',
+    urgency: 'low'
+  },
+  {
+    title: 'Regtech & Compliance',
+    text: 'CBN\'s increasing compliance requirements (KYC, AML, NDPR) create strong pull demand. Very few purpose-built solutions exist for the Nigerian regulatory context, but the market is education-heavy with longer B2B sales cycles. Low competition, high barriers.',
+    urgency: 'high'
+  }
+];
+
+const SEGMENT_COLORS_RAW_DARK = ['#10b981','#3b82f6','#f59e0b','#8b5cf6','#06b6d4','#ef4444','#ec4899'];
+const SEGMENT_COLORS_RAW_LIGHT = ['#059669','#2563eb','#d97706','#7c3aed','#0891b2','#dc2626','#ec4899'];
+
+// =====================================================================
+// THEME STATE
+// =====================================================================
+let currentTheme = 'dark';
+const allCharts = {};
+
+function getCS(prop) {
+  return getComputedStyle(document.documentElement).getPropertyValue(prop).trim();
+}
+
+function getSegmentColors() {
+  return currentTheme === 'dark' ? SEGMENT_COLORS_RAW_DARK : SEGMENT_COLORS_RAW_LIGHT;
+}
+
+function getTooltipConfig() {
+  return {
+    backgroundColor: getCS('--bg-card'),
+    titleColor: getCS('--text-primary'),
+    bodyColor: getCS('--text-secondary'),
+    borderColor: getCS('--border'),
+    borderWidth: 1, padding: 12, cornerRadius: 8, displayColors: true
+  };
+}
+
+// =====================================================================
+// SECTION: KPI Animated Counters
+// =====================================================================
+function animateKPI(el, target, prefix, suffix, decimals, duration) {
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = target * eased;
+    el.textContent = prefix + val.toFixed(decimals) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function runKPIAnimations() {
+  animateKPI(document.getElementById('kpi1'), 1.13, '$', 'B', 2, 1200);
+  animateKPI(document.getElementById('kpi2'), 4.24, '$', 'B', 2, 1200);
+  animateKPI(document.getElementById('kpi3'), 15.82, '', '%', 2, 1200);
+  animateKPI(document.getElementById('kpi4'), 410, '$', 'M', 0, 1200);
+  animateKPI(document.getElementById('kpi5'), 47, '', '%', 0, 1200);
+}
+
+// =====================================================================
+// SECTION: Chart.js Defaults
+// =====================================================================
+function applyChartDefaults() {
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = getCS('--text-secondary');
+  Chart.defaults.plugins.legend.labels.padding = 16;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+}
+
+// =====================================================================
+// SECTION: Market Timeline Chart
+// =====================================================================
+let timelineFromIdx = 0;
+let timelineToIdx = 14;
+
+function createTimelineChart() {
+  const ctx = document.getElementById('timelineChart').getContext('2d');
+  const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+  gradient.addColorStop(0, 'rgba(16,185,129,0.45)');
+  gradient.addColorStop(1, 'rgba(16,185,129,0.02)');
+
+  const actualData = MARKET_DATA.map((v, i) => i <= 5 ? v : null);
+  const projectedData = MARKET_DATA.map((v, i) => i >= 5 ? v : null);
+
+  allCharts.timeline = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: YEARS.map(String),
+      datasets: [
+        {
+          label: 'Actual (2019–2024)',
+          data: actualData,
+          borderColor: getCS('--accent-green'),
+          backgroundColor: gradient,
+          fill: true, tension: 0.3, pointRadius: 5,
+          pointBackgroundColor: getCS('--accent-green'),
+          pointBorderColor: getCS('--bg-card'),
+          pointBorderWidth: 2, spanGaps: false
+        },
+        {
+          label: 'Projected (2025–2033)',
+          data: projectedData,
+          borderColor: getCS('--accent-blue'),
+          backgroundColor: 'rgba(59,130,246,0.08)',
+          borderDash: [6, 4], fill: true, tension: 0.3,
+          pointRadius: 4,
+          pointBackgroundColor: getCS('--accent-blue'),
+          pointBorderColor: getCS('--bg-card'),
+          pointBorderWidth: 2, spanGaps: false
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      interaction: { intersect: false, mode: 'index' },
+      scales: {
+        x: { grid: { color: getCS('--chart-grid') }, ticks: { color: getCS('--text-secondary') } },
+        y: {
+          grid: { color: getCS('--chart-grid') },
+          ticks: { color: getCS('--text-secondary'), callback: function(v) { return '$' + v.toLocaleString() + 'M'; } },
+          beginAtZero: true
+        }
+      },
+      plugins: {
+        tooltip: {
+          ...getTooltipConfig(),
+          callbacks: {
+            title: function(items) { return 'Year ' + items[0].label; },
+            label: function(ctx) {
+              if (ctx.raw == null) return null;
+              const yr = parseInt(ctx.label);
+              const idx = YEARS.indexOf(yr);
+              let yoy = '';
+              if (idx > 0) {
+                const prev = MARKET_DATA[idx - 1];
+                const pct = ((MARKET_DATA[idx] - prev) / prev * 100).toFixed(1);
+                yoy = ' (YoY: +' + pct + '%)';
+              }
+              const flag = yr > 2024 ? ' — PROJECTED' : '';
+              return '$' + ctx.raw.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}) + 'M' + yoy + flag;
+            }
+          }
+        },
+        annotation: {
+          annotations: {
+            dividerLine: {
+              type: 'line', xMin: '2024', xMax: '2024',
+              borderColor: getCS('--text-muted'), borderWidth: 2, borderDash: [6, 4],
+              label: {
+                display: true, content: 'Actual \u2192 Projected', position: 'start',
+                backgroundColor: getCS('--bg-card'), color: getCS('--text-secondary'),
+                font: { size: 11, weight: '500' }, padding: 6
+              }
+            }
+          }
+        },
+        legend: { labels: { color: getCS('--text-secondary'), padding: 16, usePointStyle: true } }
+      }
+    }
+  });
+}
+
+function updateTimelineRange() {
+  const from = parseInt(document.getElementById('rangeFrom').value);
+  const to = parseInt(document.getElementById('rangeTo').value);
+  if (from > to) return;
+  timelineFromIdx = from;
+  timelineToIdx = to;
+  const filteredYears = YEARS.slice(from, to + 1).map(String);
+  const filteredActual = MARKET_DATA.slice(from, to + 1).map((v, i) => (from + i) <= 5 ? v : null);
+  const filteredProjected = MARKET_DATA.slice(from, to + 1).map((v, i) => (from + i) >= 5 ? v : null);
+  allCharts.timeline.data.labels = filteredYears;
+  allCharts.timeline.data.datasets[0].data = filteredActual;
+  allCharts.timeline.data.datasets[1].data = filteredProjected;
+  allCharts.timeline.update();
+  document.getElementById('rangeLabel').textContent = YEARS[from] + ' \u2013 ' + YEARS[to];
+}
+
+// =====================================================================
+// SECTION: Segment Market Share Chart (Horizontal Bar)
+// =====================================================================
+let segmentFilterIdx = -1;
+
+function createSegmentShareChart() {
+  const sorted = [...SEGMENTS].sort((a, b) => b.size2024 - a.size2024);
+  const colors = getSegmentColors();
+  const total = SEGMENTS.reduce((s, seg) => s + seg.size2024, 0);
+
+  allCharts.segmentShare = new Chart(document.getElementById('segmentShareChart'), {
+    type: 'bar',
+    data: {
+      labels: sorted.map(s => s.name),
+      datasets: [{
+        label: '2024 Market Size (USD M)',
+        data: sorted.map(s => s.size2024),
+        backgroundColor: sorted.map((_, i) => colors[SEGMENTS.indexOf(sorted[i]) % colors.length]),
+        borderRadius: 6, barThickness: 30
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      scales: {
+        x: { grid: { color: getCS('--chart-grid') }, ticks: { color: getCS('--text-secondary'), callback: function(v) { return '$' + v + 'M'; } } },
+        y: { grid: { display: false }, ticks: { color: getCS('--text-secondary'), font: { size: 11 } } }
+      },
+      plugins: {
+        tooltip: { ...getTooltipConfig(), callbacks: { label: function(ctx) { return '$' + ctx.raw + 'M (' + (ctx.raw / total * 100).toFixed(1) + '%)'; } } },
+        legend: { display: false }
+      },
+      onClick: function(evt, elements) {
+        if (!elements.length) return;
+        handleSegmentCrossFilter(elements[0].index, sorted);
+      }
+    }
+  });
+  allCharts._segmentShareSorted = sorted;
+}
+
+// =====================================================================
+// SECTION: Segment CAGR Chart (Vertical Bar)
+// =====================================================================
+function createSegmentCagrChart() {
+  const sorted = [...SEGMENTS].sort((a, b) => b.size2024 - a.size2024);
+  const cagrColors = sorted.map(s => {
+    if (s.cagr > 20) return getCS('--accent-green');
+    if (s.cagr >= 18) return getCS('--accent-blue');
+    return getCS('--accent-orange');
+  });
+  allCharts.segmentCagr = new Chart(document.getElementById('segmentCagrChart'), {
+    type: 'bar',
+    data: {
+      labels: sorted.map(s => s.name.length > 16 ? s.name.substring(0, 14) + '\u2026' : s.name),
+      datasets: [{ label: 'CAGR %', data: sorted.map(s => s.cagr), backgroundColor: cagrColors, borderRadius: 6, barThickness: 28 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: getCS('--text-secondary'), font: { size: 10 }, maxRotation: 45, minRotation: 30 } },
+        y: { grid: { color: getCS('--chart-grid') }, ticks: { color: getCS('--text-secondary'), callback: function(v) { return v + '%'; } }, beginAtZero: true }
+      },
+      plugins: {
+        tooltip: { ...getTooltipConfig(), callbacks: { label: function(ctx) { return ctx.raw + '% CAGR'; } } },
+        legend: { display: false },
+        annotation: {
+          annotations: {
+            cagrLine: {
+              type: 'line', yMin: 15.82, yMax: 15.82,
+              borderColor: getCS('--accent-red'), borderWidth: 2, borderDash: [6, 4],
+              label: { display: true, content: 'Market CAGR: 15.82%', position: 'end',
+                backgroundColor: getCS('--bg-card'), color: getCS('--accent-red'),
+                font: { size: 10, weight: '600' }, padding: 4
+              }
+            }
+          }
+        }
+      },
+      onClick: function(evt, elements) {
+        if (!elements.length) return;
+        const sorted2 = [...SEGMENTS].sort((a, b) => b.size2024 - a.size2024);
+        handleSegmentCrossFilter(elements[0].index, sorted2);
+      }
+    }
+  });
+}
+
+// =====================================================================
+// SECTION: Cross-Filter Logic
+// =====================================================================
+function handleSegmentCrossFilter(clickedIdx, sorted) {
+  const colors = getSegmentColors();
+  if (segmentFilterIdx === clickedIdx) {
+    segmentFilterIdx = -1;
+    allCharts.segmentShare.data.datasets[0].backgroundColor = sorted.map((_, i) => colors[SEGMENTS.indexOf(sorted[i]) % colors.length]);
+    allCharts.segmentCagr.data.datasets[0].backgroundColor = sorted.map(s => {
+      if (s.cagr > 20) return getCS('--accent-green');
+      if (s.cagr >= 18) return getCS('--accent-blue');
+      return getCS('--accent-orange');
+    });
+  } else {
+    segmentFilterIdx = clickedIdx;
+    allCharts.segmentShare.data.datasets[0].backgroundColor = sorted.map((_, i) => {
+      const baseColor = colors[SEGMENTS.indexOf(sorted[i]) % colors.length];
+      return i === clickedIdx ? baseColor : baseColor + '33';
+    });
+    allCharts.segmentCagr.data.datasets[0].backgroundColor = sorted.map((s, i) => {
+      let base = s.cagr > 20 ? getCS('--accent-green') : s.cagr >= 18 ? getCS('--accent-blue') : getCS('--accent-orange');
+      return i === clickedIdx ? base : base + '33';
+    });
+  }
+  allCharts.segmentShare.update();
+  allCharts.segmentCagr.update();
+}
+
+// =====================================================================
+// SECTION: Startups Table
+// =====================================================================
+let sortState = { col: 'rank', dir: 'asc' };
+
+function getStageBadgeClass(stage) {
+  const s = stage.toLowerCase();
+  if (s === 'unicorn') return 'badge-unicorn';
+  if (s === 'acquired') return 'badge-acquired';
+  if (s === 'series c') return 'badge-seriesc';
+  if (s.includes('series b')) return 'badge-seriesb';
+  if (s === 'late-stage') return 'badge-latestage';
+  return 'badge-seriesb';
+}
+
+function renderTable() {
+  const data = [...STARTUPS];
+  data.sort((a, b) => {
+    const col = sortState.col;
+    let va = a[col], vb = b[col];
+    if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+    if (va < vb) return sortState.dir === 'asc' ? -1 : 1;
+    if (va > vb) return sortState.dir === 'asc' ? 1 : -1;
+    return 0;
+  });
+  const tbody = document.getElementById('startupTableBody');
+  tbody.innerHTML = data.map(s =>
+    '<tr>' +
+    '<td style="font-family:JetBrains Mono,monospace;font-weight:600;color:' + getCS('--accent-green') + ';">' + s.rank + '</td>' +
+    '<td class="company-name">' + s.company + '</td>' +
+    '<td><span class="segment-pill">' + s.segment + '</span></td>' +
+    '<td>' + s.scale + '</td>' +
+    '<td style="max-width:280px;font-size:0.78rem;color:' + getCS('--text-secondary') + ';">' + s.fact + '</td>' +
+    '<td><span class="badge ' + getStageBadgeClass(s.stage) + '">' + s.stage + '</span></td>' +
+    '</tr>'
+  ).join('');
+
+  document.querySelectorAll('#startupTable thead th').forEach(th => {
+    th.classList.remove('active');
+    const arrow = th.querySelector('.sort-arrow');
+    if (arrow) arrow.innerHTML = '&#9650;';
+  });
+  const activeHeader = document.querySelector('#startupTable thead th[data-col="' + sortState.col + '"]');
+  if (activeHeader) {
+    activeHeader.classList.add('active');
+    const arrow = activeHeader.querySelector('.sort-arrow');
+    if (arrow) arrow.innerHTML = sortState.dir === 'asc' ? '&#9650;' : '&#9660;';
+  }
+}
+
+function initTableSort() {
+  document.querySelectorAll('#startupTable thead th[data-col]').forEach(th => {
+    th.addEventListener('click', function() {
+      const col = this.getAttribute('data-col');
+      if (sortState.col === col) {
+        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortState.col = col;
+        sortState.dir = 'asc';
+      }
+      renderTable();
+    });
+  });
+}
+
+// =====================================================================
+// SECTION: Enhanced Opportunity Radar — Spider Chart with Heat Glow
+// =====================================================================
+
+// --- Heat Glow Chart.js Plugin ---
+const radarGlowPlugin = {
+  id: 'radarGlow',
+  afterDatasetsDraw: function(chart) {
+    if (chart.config.type !== 'radar') return;
+    // Only draw glow if Opportunity Score dataset is visible
+    const oppDsIndex = chart.data.datasets.findIndex(ds => ds.label === 'Opportunity Score');
+    if (oppDsIndex === -1) return;
+    const meta = chart.getDatasetMeta(oppDsIndex);
+    if (meta.hidden) return;
+
+    const ctx = chart.ctx;
+    const scale = chart.scales.r;
+    const oppData = chart.data.datasets[oppDsIndex].data;
+
+    oppData.forEach(function(val, i) {
+      const urgency = URGENCY_SCORES[i];
+      let glowColor, glowSize;
+      if (urgency >= 5.0) {
+        glowColor = 'rgba(239,68,68,'; glowSize = 18;
+      } else if (urgency >= 2.5) {
+        glowColor = 'rgba(245,158,11,'; glowSize = 14;
+      } else {
+        glowColor = 'rgba(250,204,21,'; glowSize = 10;
+      }
+
+      const pos = scale.getPointPositionForValue(i, val);
+      const time = Date.now() / 1000;
+      // Pulsating glow via sin wave
+      const pulse = 0.5 + 0.5 * Math.sin(time * 2.5 + i * 0.8);
+      const outerAlpha = 0.15 + pulse * 0.2;
+      const innerAlpha = 0.4 + pulse * 0.4;
+      const currentSize = glowSize * (0.85 + pulse * 0.3);
+
+      ctx.save();
+      // Outer glow
+      const outerGrad = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, currentSize);
+      outerGrad.addColorStop(0, glowColor + innerAlpha + ')');
+      outerGrad.addColorStop(0.5, glowColor + outerAlpha + ')');
+      outerGrad.addColorStop(1, glowColor + '0)');
+      ctx.fillStyle = outerGrad;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, currentSize, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bright core
+      ctx.fillStyle = glowColor + (0.7 + pulse * 0.3) + ')';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Request re-render for continuous animation
+    if (!chart._glowRAF) {
+      chart._glowRAF = true;
+      requestAnimationFrame(function() {
+        chart._glowRAF = false;
+        if (chart.canvas) chart.draw();
+      });
+    }
+  }
+};
+
+function buildRadarDatasets() {
+  const datasets = [];
+  Object.keys(RADAR_DATASETS).forEach(function(key) {
+    const ds = RADAR_DATASETS[key];
+    datasets.push({
+      label: ds.label,
+      data: ds.data,
+      borderColor: ds.color,
+      backgroundColor: ds.color + '20',
+      borderWidth: 2,
+      pointBackgroundColor: ds.color,
+      pointRadius: key === 'opportunity' ? 5 : 4,
+      pointHoverRadius: 7,
+      hidden: !RADAR_DS_VISIBILITY[key]
+    });
+  });
+  return datasets;
+}
+
+function createRadarChart() {
+  allCharts.radar = new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: { labels: RADAR_LABELS, datasets: buildRadarDatasets() },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      scales: {
+        r: {
+          min: 0, max: 10,
+          ticks: { stepSize: 2, color: getCS('--text-muted'), backdropColor: 'transparent', font: { size: 10 } },
+          grid: { color: getCS('--chart-grid') },
+          angleLines: { color: getCS('--chart-grid') },
+          pointLabels: { color: getCS('--text-secondary'), font: { size: 11, weight: '500' }, padding: 14 }
+        }
+      },
+      plugins: {
+        tooltip: {
+          ...getTooltipConfig(),
+          callbacks: {
+            label: function(ctx) {
+              return ctx.dataset.label + ': ' + ctx.raw.toFixed(1) + ' / 10';
+            }
+          }
+        },
+        legend: { display: false }
+      }
+    },
+    plugins: [radarGlowPlugin]
+  });
+
+  // Position info icons & glow markers after chart renders
+  setTimeout(positionRadarOverlays, 300);
+}
+
+// --- Position info "i" icons and glow dots over the radar chart ---
+function positionRadarOverlays() {
+  const chart = allCharts.radar;
+  if (!chart || !chart.scales || !chart.scales.r) return;
+  const overlay = document.getElementById('radarInfoOverlay');
+  overlay.innerHTML = '';
+
+  const scale = chart.scales.r;
+  const chartArea = chart.chartArea;
+  const canvasEl = chart.canvas;
+  const rect = canvasEl.getBoundingClientRect();
+  const parentRect = overlay.parentElement.getBoundingClientRect();
+
+  RADAR_LABELS.forEach(function(label, i) {
+    // Use Chart.js internal label item positions for accurate placement
+    var labelItem = scale._pointLabelItems && scale._pointLabelItems[i];
+    var lx, ly;
+    if (labelItem) {
+      // Position icon just above the first letter of the label text
+      lx = labelItem.left;
+      ly = labelItem.top - 16 - 2; // 16px icon height + 2px margin above text
+    } else {
+      // Fallback to radial calculation
+      var fallback = scale.getPointPositionForValue(i, 10.3);
+      lx = fallback.x;
+      ly = fallback.y - 16 - 2;
+    }
+
+    // Info icon button
+    var btn = document.createElement('button');
+    btn.className = 'info-icon-btn';
+    btn.textContent = 'i';
+    btn.style.left = lx + 'px';
+    btn.style.top = ly + 'px';
+    btn.setAttribute('data-idx', i);
+    overlay.appendChild(btn);
+
+    btn.addEventListener('mouseenter', function(e) { showInfoBubble(i, this); });
+    btn.addEventListener('mouseleave', function() { hideInfoBubble(); });
+    btn.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      showInfoBubble(i, this);
+      setTimeout(hideInfoBubble, 4000);
+    });
+
+    // Glow marker (positioned at opportunity data point)
+    var oppVal = RADAR_DATASETS.opportunity.data[i];
+    var glowPos = scale.getPointPositionForValue(i, oppVal);
+    var marker = document.createElement('div');
+    marker.className = 'glow-marker';
+    var urgency = URGENCY_SCORES[i];
+    if (urgency >= 5.0) marker.classList.add('glow-red');
+    else if (urgency >= 2.5) marker.classList.add('glow-orange');
+    else marker.classList.add('glow-yellow');
+    marker.style.left = glowPos.x + 'px';
+    marker.style.top = glowPos.y + 'px';
+    overlay.appendChild(marker);
+  });
+}
+
+// --- Info Bubble show/hide ---
+function showInfoBubble(idx, anchorEl) {
+  var info = RADAR_INFO[idx];
+  var bubble = document.getElementById('infoBubble');
+  var opp = RADAR_DATASETS.opportunity.data[idx];
+  var ready = RADAR_DATASETS.readiness.data[idx];
+  var comp = RADAR_DATASETS.competition.data[idx];
+  var invest = RADAR_DATASETS.investAttract.data[idx];
+
+  document.getElementById('infoBubbleTitle').textContent = info.title;
+  document.getElementById('infoBubbleScores').innerHTML =
+    '<span class="info-bubble-score" style="color:#10b981;">Opp: ' + opp + '</span>' +
+    '<span class="info-bubble-score" style="color:#3b82f6;">Ready: ' + ready + '</span>' +
+    '<span class="info-bubble-score" style="color:#ef4444;">Comp: ' + comp + '</span>' +
+    '<span class="info-bubble-score" style="color:#f59e0b;">Invest: ' + invest + '</span>';
+  document.getElementById('infoBubbleText').textContent = info.text;
+
+  var urgColor, urgLabel;
+  if (info.urgency === 'high') { urgColor = '#ef4444'; urgLabel = 'High Urgency — Prime investment window'; }
+  else if (info.urgency === 'medium') { urgColor = '#f59e0b'; urgLabel = 'Moderate — Strong but competitive'; }
+  else { urgColor = '#facc15'; urgLabel = 'Saturated — Niche entry required'; }
+  document.getElementById('infoBubbleUrgency').innerHTML =
+    '<span class="urgency-dot" style="background:' + urgColor + ';box-shadow:0 0 6px ' + urgColor + ';"></span>' + urgLabel;
+
+  // Position the bubble near the anchor
+  var anchorRect = anchorEl.getBoundingClientRect();
+  bubble.style.position = 'fixed';
+  bubble.style.left = Math.min(anchorRect.left - 20, window.innerWidth - 290) + 'px';
+  bubble.style.top = (anchorRect.bottom + 10) + 'px';
+  bubble.classList.add('visible');
+}
+
+function hideInfoBubble() {
+  document.getElementById('infoBubble').classList.remove('visible');
+}
+
+// =====================================================================
+// SECTION: Radar Tab — Bar Compare Chart
+// =====================================================================
+function createRadarBarChart() {
+  var labels = RADAR_LABELS;
+  allCharts.radarBar = new Chart(document.getElementById('radarBarChart'), {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: 'Opportunity', data: RADAR_DATASETS.opportunity.data, backgroundColor: RADAR_DATASETS.opportunity.color + 'cc', borderRadius: 4 },
+        { label: 'Readiness',   data: RADAR_DATASETS.readiness.data,   backgroundColor: RADAR_DATASETS.readiness.color + 'cc',   borderRadius: 4 },
+        { label: 'Competition', data: RADAR_DATASETS.competition.data, backgroundColor: RADAR_DATASETS.competition.color + 'cc', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: getCS('--text-secondary'), font: { size: 9 }, maxRotation: 40, minRotation: 20 } },
+        y: { grid: { color: getCS('--chart-grid') }, ticks: { color: getCS('--text-secondary') }, beginAtZero: true, max: 10 }
+      },
+      plugins: {
+        tooltip: { ...getTooltipConfig(), callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '/10'; } } },
+        legend: { labels: { color: getCS('--text-secondary'), padding: 14, usePointStyle: true, font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+// =====================================================================
+// SECTION: Radar Tab — Pie Breakdown Chart
+// =====================================================================
+function createRadarPieChart() {
+  // Show opportunity scores as proportional pie
+  var pieColors = ['#10b981','#3b82f6','#f59e0b','#8b5cf6','#06b6d4','#ef4444','#ec4899','#14b8a6'];
+  allCharts.radarPie = new Chart(document.getElementById('radarPieChart'), {
+    type: 'pie',
+    data: {
+      labels: RADAR_LABELS,
+      datasets: [{
+        data: RADAR_DATASETS.opportunity.data,
+        backgroundColor: pieColors,
+        borderColor: getCS('--bg-card'),
+        borderWidth: 2,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        tooltip: {
+          ...getTooltipConfig(),
+          callbacks: {
+            label: function(ctx) {
+              var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+              var pct = (ctx.raw / total * 100).toFixed(1);
+              return ctx.label + ': ' + ctx.raw + '/10 (' + pct + '% of total opportunity)';
+            }
+          }
+        },
+        legend: { position: 'bottom', labels: { color: getCS('--text-secondary'), padding: 10, usePointStyle: true, font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+// =====================================================================
+// SECTION: Radar Tab — Horizontal Bar Ranked Chart
+// =====================================================================
+function createRadarHbarChart() {
+  // Composite score: opportunity * (10 - competition) / 10 — higher = better
+  var composite = RADAR_LABELS.map(function(label, i) {
+    var opp = RADAR_DATASETS.opportunity.data[i];
+    var comp = RADAR_DATASETS.competition.data[i];
+    var ready = RADAR_DATASETS.readiness.data[i];
+    return { label: label, score: parseFloat(((opp * (10 - comp) / 10 + ready * 0.3)).toFixed(2)), opp: opp, comp: comp };
+  });
+  composite.sort(function(a, b) { return b.score - a.score; });
+
+  var barColors = composite.map(function(c) {
+    if (c.score >= 7) return '#ef4444';
+    if (c.score >= 5) return '#f59e0b';
+    return '#facc15';
+  });
+
+  allCharts.radarHbar = new Chart(document.getElementById('radarHbarChart'), {
+    type: 'bar',
+    data: {
+      labels: composite.map(function(c) { return c.label; }),
+      datasets: [{
+        label: 'Composite Investment Score',
+        data: composite.map(function(c) { return c.score; }),
+        backgroundColor: barColors,
+        borderRadius: 6, barThickness: 26
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      scales: {
+        x: { grid: { color: getCS('--chart-grid') }, ticks: { color: getCS('--text-secondary') }, beginAtZero: true },
+        y: { grid: { display: false }, ticks: { color: getCS('--text-secondary'), font: { size: 11 } } }
+      },
+      plugins: {
+        tooltip: {
+          ...getTooltipConfig(),
+          callbacks: {
+            label: function(ctx) {
+              var c = composite[ctx.dataIndex];
+              return 'Score: ' + c.score + ' (Opp: ' + c.opp + ', Comp: ' + c.comp + ')';
+            }
+          }
+        },
+        legend: { display: false },
+        annotation: {
+          annotations: {
+            hotZone: {
+              type: 'box', xMin: 7, xMax: 10, backgroundColor: 'rgba(239,68,68,0.06)',
+              borderColor: 'transparent'
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// =====================================================================
+// SECTION: Radar Tabs Switching
+// =====================================================================
+let currentRadarTab = 'spider';
+const radarAltChartsCreated = { bar: false, pie: false, hbar: false };
+
+function initRadarTabs() {
+  document.querySelectorAll('.radar-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = this.getAttribute('data-tab');
+      if (target === currentRadarTab) return;
+
+      // Update tab active state
+      document.querySelectorAll('.radar-tab').forEach(function(t) { t.classList.remove('active'); });
+      this.classList.add('active');
+
+      // Update panel visibility
+      document.querySelectorAll('.radar-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelector('.radar-panel[data-panel="' + target + '"]').classList.add('active');
+
+      // Show/hide dataset toggles (only for spider tab)
+      document.getElementById('datasetToggles').style.display = target === 'spider' ? 'flex' : 'none';
+
+      // Lazy-create alt charts
+      if (target === 'bar' && !radarAltChartsCreated.bar) { createRadarBarChart(); radarAltChartsCreated.bar = true; }
+      if (target === 'pie' && !radarAltChartsCreated.pie) { createRadarPieChart(); radarAltChartsCreated.pie = true; }
+      if (target === 'hbar' && !radarAltChartsCreated.hbar) { createRadarHbarChart(); radarAltChartsCreated.hbar = true; }
+
+      currentRadarTab = target;
+
+      // Resize charts after panel switch
+      setTimeout(function() {
+        if (target === 'bar' && allCharts.radarBar) allCharts.radarBar.resize();
+        if (target === 'pie' && allCharts.radarPie) allCharts.radarPie.resize();
+        if (target === 'hbar' && allCharts.radarHbar) allCharts.radarHbar.resize();
+      }, 50);
+    });
+  });
+}
+
+// =====================================================================
+// SECTION: Dataset Toggle Buttons
+// =====================================================================
+function buildDatasetToggles() {
+  var container = document.getElementById('datasetToggles');
+  container.innerHTML = '';
+  Object.keys(RADAR_DATASETS).forEach(function(key) {
+    var ds = RADAR_DATASETS[key];
+    var btn = document.createElement('button');
+    btn.className = 'ds-toggle' + (RADAR_DS_VISIBILITY[key] ? ' active' : '');
+    btn.style.setProperty('--ds-color', ds.color);
+    btn.innerHTML = '<i class="lucide ' + ds.icon + '" style="font-size:0.72rem;"></i><span class="ds-dot"></span>' + ds.label;
+    btn.setAttribute('data-ds', key);
+    btn.addEventListener('click', function() {
+      var dsKey = this.getAttribute('data-ds');
+      RADAR_DS_VISIBILITY[dsKey] = !RADAR_DS_VISIBILITY[dsKey];
+      this.classList.toggle('active');
+      syncRadarVisibility();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function syncRadarVisibility() {
+  var chart = allCharts.radar;
+  if (!chart) return;
+  var dsKeys = Object.keys(RADAR_DATASETS);
+  dsKeys.forEach(function(key, i) {
+    var meta = chart.getDatasetMeta(i);
+    meta.hidden = !RADAR_DS_VISIBILITY[key];
+  });
+  chart.update();
+}
+
+// =====================================================================
+// SECTION: Doughnut Chart with Centre Label
+// =====================================================================
+const doughnutCenterPlugin = {
+  id: 'doughnutCenter',
+  beforeDraw: function(chart) {
+    if (chart.config.type !== 'doughnut') return;
+    const { ctx, width, height } = chart;
+    ctx.save();
+    const centerX = width / 2;
+    const centerY = height / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = getCS('--text-primary');
+    ctx.font = "700 1.5rem 'JetBrains Mono', monospace";
+    ctx.fillText('$1.13B', centerX, centerY - 10);
+    ctx.fillStyle = getCS('--text-secondary');
+    ctx.font = "400 0.75rem 'Inter', sans-serif";
+    ctx.fillText('Total Market', centerX, centerY + 14);
+    ctx.restore();
+  }
+};
+
+function createDoughnutChart() {
+  const colors = getSegmentColors();
+  const total = SEGMENTS.reduce((s, seg) => s + seg.size2024, 0);
+  allCharts.doughnut = new Chart(document.getElementById('doughnutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: SEGMENTS.map(s => s.name),
+      datasets: [{ data: SEGMENTS.map(s => s.size2024), backgroundColor: colors, borderColor: getCS('--bg-card'), borderWidth: 3, hoverOffset: 8 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        tooltip: { ...getTooltipConfig(), callbacks: { label: function(ctx) { return ctx.label + ': $' + ctx.raw + 'M (' + (ctx.raw / total * 100).toFixed(1) + '%)'; } } },
+        legend: { position: 'bottom', labels: { color: getCS('--text-secondary'), padding: 12, usePointStyle: true, font: { size: 11 } } }
+      }
+    },
+    plugins: [doughnutCenterPlugin]
+  });
+}
+
+// =====================================================================
+// SECTION: Theme Toggle
+// =====================================================================
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? '\u{1F319}' : '\u{2600}\u{FE0F}';
+  Chart.defaults.color = getCS('--text-secondary');
+
+  Object.values(allCharts).forEach(function(chart) {
+    if (!(chart instanceof Chart)) return;
+    updateChartTheme(chart);
+    chart.update();
+  });
+  renderTable();
+
+  // Reposition overlays after theme change
+  setTimeout(positionRadarOverlays, 100);
+}
+
+function updateChartTheme(chart) {
+  const tooltip = getTooltipConfig();
+  if (chart.options.plugins.tooltip) {
+    chart.options.plugins.tooltip = { ...chart.options.plugins.tooltip, ...tooltip };
+  }
+  if (chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+    chart.options.plugins.legend.labels.color = getCS('--text-secondary');
+  }
+  if (chart.options.scales) {
+    ['x', 'y'].forEach(function(axis) {
+      if (chart.options.scales[axis]) {
+        if (chart.options.scales[axis].grid) chart.options.scales[axis].grid.color = getCS('--chart-grid');
+        if (chart.options.scales[axis].ticks) chart.options.scales[axis].ticks.color = getCS('--text-secondary');
+      }
+    });
+    if (chart.options.scales.r) {
+      chart.options.scales.r.ticks.color = getCS('--text-muted');
+      chart.options.scales.r.grid.color = getCS('--chart-grid');
+      chart.options.scales.r.angleLines.color = getCS('--chart-grid');
+      chart.options.scales.r.pointLabels.color = getCS('--text-secondary');
+    }
+  }
+  if (chart.options.plugins.annotation && chart.options.plugins.annotation.annotations) {
+    Object.values(chart.options.plugins.annotation.annotations).forEach(function(ann) {
+      if (ann.label) {
+        ann.label.backgroundColor = getCS('--bg-card');
+        if (ann.label.color && !ann.label.color.startsWith('#')) ann.label.color = getCS('--text-secondary');
+      }
+    });
+  }
+
+  // Chart-specific color updates
+  if (chart === allCharts.segmentShare) {
+    var sorted = allCharts._segmentShareSorted;
+    var colors = getSegmentColors();
+    if (segmentFilterIdx === -1) chart.data.datasets[0].backgroundColor = sorted.map(function(_, i) { return colors[SEGMENTS.indexOf(sorted[i]) % colors.length]; });
+  }
+  if (chart === allCharts.segmentCagr) {
+    var sorted2 = [...SEGMENTS].sort(function(a, b) { return b.size2024 - a.size2024; });
+    if (segmentFilterIdx === -1) {
+      chart.data.datasets[0].backgroundColor = sorted2.map(function(s) {
+        if (s.cagr > 20) return getCS('--accent-green');
+        if (s.cagr >= 18) return getCS('--accent-blue');
+        return getCS('--accent-orange');
+      });
+    }
+  }
+  if (chart === allCharts.timeline) {
+    chart.data.datasets[0].borderColor = getCS('--accent-green');
+    chart.data.datasets[0].pointBackgroundColor = getCS('--accent-green');
+    chart.data.datasets[0].pointBorderColor = getCS('--bg-card');
+    chart.data.datasets[1].borderColor = getCS('--accent-blue');
+    chart.data.datasets[1].pointBackgroundColor = getCS('--accent-blue');
+    chart.data.datasets[1].pointBorderColor = getCS('--bg-card');
+    if (chart.options.plugins.annotation.annotations.dividerLine) {
+      chart.options.plugins.annotation.annotations.dividerLine.borderColor = getCS('--text-muted');
+      chart.options.plugins.annotation.annotations.dividerLine.label.backgroundColor = getCS('--bg-card');
+      chart.options.plugins.annotation.annotations.dividerLine.label.color = getCS('--text-secondary');
+    }
+  }
+  if (chart === allCharts.doughnut) {
+    chart.data.datasets[0].backgroundColor = getSegmentColors();
+    chart.data.datasets[0].borderColor = getCS('--bg-card');
+  }
+  // Radar pie border
+  if (chart === allCharts.radarPie) {
+    chart.data.datasets[0].borderColor = getCS('--bg-card');
+  }
+}
+
+// =====================================================================
+// SECTION: Window Resize — reposition radar overlays
+// =====================================================================
+let resizeTimer = null;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    if (currentRadarTab === 'spider') positionRadarOverlays();
+  }, 200);
+});
+
+// =====================================================================
+// SECTION: Initialization
+// =====================================================================
+document.addEventListener('DOMContentLoaded', function() {
+  applyChartDefaults();
+  Chart.register(doughnutCenterPlugin);
+
+  // Create all core charts
+  createTimelineChart();
+  createSegmentShareChart();
+  createSegmentCagrChart();
+  createRadarChart();
+  createDoughnutChart();
+
+  // Table
+  renderTable();
+  initTableSort();
+
+  // KPI animations
+  runKPIAnimations();
+
+  // Range slider events
+  document.getElementById('rangeFrom').addEventListener('input', updateTimelineRange);
+  document.getElementById('rangeTo').addEventListener('input', updateTimelineRange);
+
+  // Theme toggle
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+  // Radar enhancements
+  buildDatasetToggles();
+  initRadarTabs();
+});
+</script>
+</body>
+</html>

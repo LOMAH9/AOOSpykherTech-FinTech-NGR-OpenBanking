@@ -1,0 +1,25 @@
+namespace AOOSpykherTech.Finance.OpenBankingNG.BuildingBlocks.Canonical;
+
+public sealed record Party(string PartyId, string PartyType, string DisplayName);
+public sealed record Merchant(string MerchantId, string LegalName, string RegulatoryId, string CategoryCode);
+public sealed record Customer(string CustomerId, string CustomerType, string DisplayName);
+public sealed record AccountReference(string Scheme, string Identifier, string ProviderCode);
+public sealed record ConsentContext(string ConsentId, string Scope, DateTimeOffset ExpiresAtUtc, string Status);
+public sealed record PaymentInstruction(string InstructionId, decimal Amount, string Currency, AccountReference Debtor, AccountReference Creditor);
+public sealed record PaymentPurpose(string Code, string Description);
+public sealed record RemittanceData(string Reference, string Narrative);
+public sealed record RoutingContext(string Country, string Currency, bool RealTimeRequired, bool LegacyFallbackAllowed);
+public sealed record RoutingDecision(string DecisionId, string SelectedRail, string ReasonCode, string Rationale, DateTimeOffset DecisionedAtUtc);
+public sealed record RailCapability(string RailCode, bool SupportsIso20022, bool SupportsSoapFallback, int Priority);
+public sealed record RailRequest(string RequestId, string RailCode, PaymentInstruction Instruction, RoutingContext RoutingContext);
+public sealed record RailResponse(string RequestId, string RailCode, string ExternalReference, string StatusCode, string StatusDetail);
+public sealed record PaymentStatus(string StatusCode, string StatusReason, DateTimeOffset UpdatedAtUtc);
+public sealed record SettlementRecord(string SettlementId, string PaymentInstructionId, decimal SettledAmount, string Currency, DateTimeOffset SettledAtUtc);
+public sealed record ReconciliationItem(string ReconciliationId, string PaymentInstructionId, string Source, string Status, string DifferenceReason);
+public sealed record DisputeCase(string DisputeId, string PaymentInstructionId, string Status, string Reason);
+public sealed record ExceptionCase(string ExceptionId, string PaymentInstructionId, string Category, string Status);
+public sealed record RiskSignal(string SignalId, string SignalType, string Severity, decimal Score, string Explanation);
+public sealed record AuditEvent(string EventId, string EventType, DateTimeOffset OccurredAtUtc, string CorrelationId, string Hash);
+public sealed record ExternalReferenceSet(string ProviderReference, string RailReference, string BankReference);
+public sealed record IdempotencyContext(string Key, DateTimeOffset CreatedAtUtc, string Scope);
+public sealed record ErrorEnvelope(string Code, string Message, string Category, string? Detail = null);

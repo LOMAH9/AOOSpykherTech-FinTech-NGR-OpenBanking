@@ -1,0 +1,9 @@
+{
+  "namePattern": {
+    "type": "String",
+    "metadata": {
+      "displayName": "Regex naming pattern"
+    },
+    "defaultValue": "^(rg|vnet|nsg|rt|pip|apim|kv|st|sb|cosmos|func|appi|log|afd)-[a-z0-9-]{3,70}$"
+  }
+}

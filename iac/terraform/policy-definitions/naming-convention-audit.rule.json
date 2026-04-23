@@ -1,0 +1,17 @@
+{
+  "if": {
+    "allOf": [
+      {
+        "field": "type",
+        "notEquals": "Microsoft.Resources/subscriptions/resourceGroups"
+      },
+      {
+        "value": "[match(field('name'), parameters('namePattern'))]",
+        "equals": false
+      }
+    ]
+  },
+  "then": {
+    "effect": "audit"
+  }
+}

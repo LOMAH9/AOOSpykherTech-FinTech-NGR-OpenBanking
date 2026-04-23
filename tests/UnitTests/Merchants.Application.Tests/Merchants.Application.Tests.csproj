@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>AOOSpykherTech.Finance.OpenBankingNG.Tests.Merchants.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Modules\Merchants\Application\Application.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Merchants\Domain\Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\Modules\Merchants\Infrastructure\Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\BuildingBlocks\Core\Core.csproj" />
+  </ItemGroup>
+</Project>

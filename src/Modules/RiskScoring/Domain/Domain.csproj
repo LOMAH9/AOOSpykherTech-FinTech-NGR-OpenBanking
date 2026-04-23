@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AOOSpykherTech.Finance.OpenBankingNG.Modules.RiskScoring.Domain</RootNamespace>
+    <AssemblyName>AOOSpykherTech.Finance.OpenBankingNG.Modules.RiskScoring.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

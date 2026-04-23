@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AOOSpykherTech.Finance.OpenBankingNG.Modules.CashflowAnalyticsIntel.Domain</RootNamespace>
+    <AssemblyName>AOOSpykherTech.Finance.OpenBankingNG.Modules.CashflowAnalyticsIntel.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

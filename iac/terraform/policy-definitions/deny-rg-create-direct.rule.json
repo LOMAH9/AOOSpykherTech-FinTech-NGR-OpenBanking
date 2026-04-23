@@ -1,0 +1,12 @@
+{
+  "if": {
+    "field": "type",
+    "equals": "Microsoft.Resources/subscriptions/resourceGroups"
+  },
+  "then": {
+    "effect": "deny",
+    "details": {
+      "type": "Microsoft.Resources/subscriptions/resourceGroups"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<Project>
+  <Target Name="Functions_ConfigureWorkerExtensionsBuild"
+          BeforeTargets="_WorkerExtensionsRestore"
+          Condition="'$(AzureFunctionsVersion)' != '' and '$(MSBuildProjectName)' != 'WorkerExtensions'">
+    <PropertyGroup>
+      <_FunctionsExtensionCommonProps>ImportDirectoryBuildProps=false;ImportDirectoryBuildTargets=true;ImportDirectoryPackagesProps=false</_FunctionsExtensionCommonProps>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="WorkerExtensions_EnsureProtectedDataRuntimeLayout"
+          BeforeTargets="_FunctionsPostBuildCollectFiles"
+          Condition="'$(MSBuildProjectName)' == 'WorkerExtensions'">
+    <PropertyGroup>
+      <_ProtectedDataRootDll>$(TargetDir)System.Security.Cryptography.ProtectedData.dll</_ProtectedDataRootDll>
+      <_ProtectedDataRuntimeDir>$(TargetDir)runtimes\win\lib\netstandard2.0\</_ProtectedDataRuntimeDir>
+      <_ProtectedDataRuntimeDll>$(_ProtectedDataRuntimeDir)System.Security.Cryptography.ProtectedData.dll</_ProtectedDataRuntimeDll>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(_ProtectedDataRuntimeDir)"
+             Condition="Exists('$(_ProtectedDataRootDll)') and !Exists('$(_ProtectedDataRuntimeDll)')" />
+    <Copy SourceFiles="$(_ProtectedDataRootDll)"
+          DestinationFiles="$(_ProtectedDataRuntimeDll)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(_ProtectedDataRootDll)') and !Exists('$(_ProtectedDataRuntimeDll)')" />
+  </Target>
+</Project>

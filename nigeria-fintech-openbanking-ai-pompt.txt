@@ -1,0 +1,723 @@
+You are a principal cloud architect, principal .NET engineer, Terraform platform engineer, senior backend engineer, and senior frontend/mobile engineer.
+
+In current folder, Build a production-grade, enterprise-grade, security-first, Azure-Policy-compliant monorepo for a regulated Nigerian banking / fintech platform.
+
+This solution must include:
+1. Azure landing zone + governance + policy guardrails first
+2. Azure networking + APIM + private platform services second
+3. Backend solution third
+4. Frontend websites and mobile app fourth
+
+This is not a demo. Build it as if it will go through:
+- enterprise architecture review
+- security architecture review
+- threat modelling
+- regulated banking controls review
+- CI/CD onboarding
+- production readiness review
+
+If anything is ambiguous, ask targeted questions before implementing that section.
+
+==================================================
+1. PRIMARY OBJECTIVE
+==================================================
+
+Create a full monorepo for a Merchant Treasury + Pay-by-Bank + Reconciliation + SME Cashflow Analytics & Intelligence platform.
+
+The solution must include:
+
+BACKEND
+- merchant management
+- consents & partners management
+- identity / authorization / mTLS / consent
+- collections (real-time payments / direct debit)
+- payouts / disbursements
+- reconciliations (disputes, resolution tooling, exceptions)
+- risk scoring
+- SME cashflow analytics & intelligence
+- rail selection and rail adapters
+- canonical internal payment / routing / reconciliation models
+- primary NPS / ISO 20022 support
+- legacy NIP / SOAP-compatible fallback seam
+- core banking provider integration seams
+- OLTP + Audit Store processing component
+
+FRONTEND
+- Admin Portal website (must implement 2FA and/or MFA authentication)
+- Partner Merchant website (must implement 2FA and/or MFA authentication)
+- Partner Merchant mobile app for iOS and Android (must implement 2FA and/or MFA authentication)
+
+==================================================
+2. EXECUTION ORDER - TERRAFORM FIRST
+==================================================
+
+Strict execution order:
+
+Phase 1 - Platform / Landing Zone / Governance
+- implement Azure landing zone style Terraform
+- implement Azure Policy compliance controls
+- implement hub-spoke network topology
+- implement APIM, private endpoints, DNS, monitoring, alerting
+- implement Service Bus namespace and queue topology
+- implement shared platform services
+- document all policy assignments, deny effects, remediation assumptions, exemptions process
+
+Phase 2 - Backend foundation
+- scaffold .NET solution
+- implement shared building blocks
+- implement security, persistence, messaging, observability
+- implement one vertical slice end-to-end first
+
+Phase 3 - Backend modules
+- all business APIs
+- rails
+- OLTP + Audit Store function app
+- tests
+
+Phase 4 - Frontend and mobile
+- Admin Portal website
+- Partner Merchant website
+- Partner Merchant mobile app
+- auth/integration seams to backend via APIM only
+
+Do not start by building app code first. Start with Terraform landing zone / governance / policy / network topology.
+
+==================================================
+3. AZURE GOVERNANCE / POLICY REQUIREMENTS
+==================================================
+
+The entire solution must be Azure Policy compliant by design.
+
+Implement Azure governance with:
+- management group / subscription / resource group structure assumptions
+- Azure landing zone aligned guardrails
+- Azure Policy definitions / initiatives / assignments
+- policy-as-code in Terraform where practical
+- remediation-friendly design
+- clear documentation of deny / audit / deployIfNotExists choices
+- policy compliance evidence guidance
+
+At minimum enforce or model policies for:
+- allowed Azure regions
+- required tags
+- HTTPS only
+- deny public network access on Storage, Key Vault, Cosmos DB, SQL, Function Apps where supported
+- require private endpoints for supported PaaS services
+- require diagnostic settings / logging
+- require managed identities where supported
+- restrict SKUs to approved list
+- restrict resource types if needed
+- require Key Vault soft delete + purge protection
+- enforce TLS minimums where applicable
+- deny insecure transfer on Storage
+- require APIM diagnostics
+- require App Insights / Log Analytics onboarding
+- require NSG association
+- require subnet delegation where required
+- prevent accidental public IP exposure except explicitly approved edge components
+- enforce naming / tagging strategy where practical
+
+Create:
+- policy modules
+- initiative assignments
+- documentation for policy compliance evidence
+- list of likely policy exemptions and why they may be needed
+- compliance validation notes
+
+Important:
+- use Terraform to deploy workloads
+- use Azure Policy to govern and keep the workload compliant
+- do not misuse Azure Policy as the main workload deployment mechanism
+
+==================================================
+4. HIGH-LEVEL DESIGN TO IMPLEMENT
+==================================================
+
+External channels:
+- Admin Portal
+- Partner Merchant WebApp
+- Partner Merchant Mobile App
+
+Edge:
+- WAF / Azure Front Door / external ingress
+- APIM External Mode in public subnet
+
+Network topology:
+- one shared VNet
+- public subnet for APIM External Mode / edge-facing components
+- Private Subnet 1 contains APIM Internal Mode as the hub and business API spokes
+- each business Function App must have its own separate spoke subnet inside the shared VNet
+- Private Subnet 2 contains OLTP / Audit / Analytics / Vault related private services and the OLTP + Audit Store Function App
+- Private Subnet 3 contains Identity + Authorization + mTLS + Consent Service
+- all stateful services use private endpoints and private DNS
+- no public access to backend/data plane services
+
+Business APIs in Private Subnet 1:
+- SME Merchants API
+- Partners API
+- SME Cashflow Analytics + Intelligence API
+- Collections API (real-time payments / DD)
+- Payouts API (disbursements)
+- Reconciliations API (disputes, resolution tooling, exceptions)
+- Risk Scoring API
+- Rail Selection & Adapters API
+
+Additional app:
+- OLTP + Audit Store Function App
+- OLTP + Audit Store Function App listens to Service Bus-triggered work and persists/audits data on transaction flows, receipts, invoices, requests and responses, etc to either cosmosdb or blob storage
+- deployed separately
+
+Shared services:
+- SQL database already exists
+- Cosmos DB
+- Blob Storage (ADLS Gen2)
+- Table Storage
+- Service Bus namespace
+- Key Vault
+- App Insights / Log Analytics / Monitor / Alert Rules
+
+External downstream systems:
+- NPS ISO 20022 rail
+- Legacy NIP / SOAP-compatible rail seam
+- core banking/provider APIs
+
+==================================================
+5. CRITICAL NETWORK COMMUNICATION RULES
+==================================================
+
+Implement these communication rules exactly:
+
+1. APIM External Mode receives traffic from the internet-facing edge only.
+2. APIM External Mode routes into APIM Internal Mode.
+3. All synchronous frontend-to-backend traffic must go through APIM External -> APIM Internal.
+4. No frontend may call any Function App directly.
+5. No Business API may call another Business API directly over HTTP.
+6. All synchronous API-to-API HTTP communication must go through APIM Internal Mode.
+7. Publishing/enqueue operations to Service Bus must be exposed through APIM-controlled internal API endpoints or an APIM-fronted messaging gateway pattern.
+8. Business APIs must communicate with the Rail Selection / Adapters Function App via Service Bus messaging patterns, not direct HTTP coupling.
+9. Service Bus-triggered consumption remains direct from Service Bus using Managed Identity, because trigger listeners do not literally traverse APIM.
+10. OLTP + Audit Store subscribes to appropriate queues/events and persists audit/OLTP side effects.
+11. Private Subnet 1 may only receive approved application traffic from the public subnet path through APIM External -> APIM Internal.
+12. Private Subnet 2 may only receive approved application traffic from Private Subnet 1.
+13. Private Subnet 3 may only receive approved traffic from Private Subnet 1 and explicitly approved control paths.
+14. No direct public access to Function Apps, Storage, Cosmos DB, SQL, Key Vault, or Service Bus private endpoints.
+
+Document these network assumptions clearly and implement corresponding NSG / route / private endpoint patterns in Terraform.
+
+==================================================
+6. FRONTEND TECHNOLOGY CHOICE
+==================================================
+
+Unless there is a compelling reason otherwise, use:
+- Next.js + TypeScript + Tailwind + shadcn/ui for websites
+- React Native + Expo + TypeScript for the mobile app
+
+Create project folders:
+- /frontend/admin-portal-web
+- /frontend/partner-merchant-web
+- /frontend/partner-merchant-mobile
+
+Frontend requirements:
+- modern, sleek, polished, professional UX
+- accessible and responsive
+- secure integration through APIM only
+- typed API clients
+- environment-based configuration
+- good loading/error states
+- production-quality scaffolding, not empty templates
+- test scaffolding included
+
+Admin Portal should support:
+- merchant administration
+- partner onboarding / monitoring
+- consent oversight
+- workflow monitoring
+- reconciliations / disputes / exceptions operations
+- risk monitoring
+- alert dashboards
+- audit / tracing views with safe redaction
+
+Partner Merchant website should support:
+- onboarding
+- account linking / consent
+- collections setup
+- payout setup
+- reconciliation & DISPUTES  views
+- cashflow analytics dashboards
+- notifications / webhook settings
+
+Mobile app should support:
+- merchant operational dashboard
+- collections / payouts summaries
+- reconciliation summary
+- alerts / notifications
+- secure login
+- consent-related flows where appropriate
+
+==================================================
+7. BACKEND TECHNOLOGY STACK
+==================================================
+
+Use:
+- C# / .NET 9
+- Azure Functions v4
+- isolated worker model
+- Durable Functions
+- MediatR and IMediator pattern
+- FluentValidation
+- Serilog or equivalent structured logging
+- OpenTelemetry-ready observability
+- xUnit
+- FluentAssertions
+- NSubstitute or Moq
+- Terraform first
+- azurerm + azapi providers
+- Bicep/ARM only as narrow fallback
+
+At the start:
+- verify latest supported package/runtime combination for .NET 9 + isolated worker + Durable Functions
+- explicitly document any compatibility caveats
+- do not silently downgrade
+
+==================================================
+8. CLEAN ARCHITECTURE / MODULAR MONOREPO
+==================================================
+
+Create a monorepo with (using "AOOSpykherTech.Finance.OpenBankingNG." as the global namespace for the VS solution):
+
+/src
+  /BuildingBlocks
+  /Modules
+    /Merchants
+    /ConsentsAndPartners
+    /IdentityAccessConsent
+    /SmeCashflowAnalyticsIntelligence
+    /Collections
+    /Payouts
+    /Reconciliations
+    /RiskScoring
+    /Rails
+  /Infrastructure
+
+/frontend
+  /admin-portal-web
+  /partner-merchant-web
+  /partner-merchant-mobile
+
+/tests
+/docs
+/iac
+  /terraform
+  /bicep-fallback
+
+Clean Architecture rules:
+- Domain: entities, value objects, aggregates, domain services, domain events, abstractions
+- Application: commands, queries, handlers, validators, orchestration contracts, DTOs, policies
+- Infrastructure: persistence, messaging, storage, security, integrations, telemetry
+- Function Apps: transport/entry only
+- Frontends: isolated from backend internals, consume only published APIs via APIM
+
+==================================================
+9. DURABLE FUNCTION APP REQUIREMENTS
+==================================================
+
+Each of these must be its own separate Durable Function App deployment:
+- Merchants
+- ConsentsAndPartners
+- IdentityAccessConsent
+- SmeCashflowAnalyticsIntelligence
+- Collections
+- Payouts
+- Reconciliations
+- RiskScoring
+- Rails
+
+
+Rules:
+- HTTP triggers are thin ingress only
+- Service Bus triggers drive async workflows and events
+- Durable orchestrators coordinate long-running workflows
+- Activity functions perform side effects
+- use IMediator inside activity functions / application handlers / dispatch layers
+- do not put non-deterministic mediator-driven business logic directly inside orchestrators if it breaks replay safety
+- orchestrators must remain deterministic and replay-safe
+- use correlation IDs, causation IDs, idempotency
+- version orchestrations
+- provide operational status endpoints when useful
+
+Example workflows:
+- merchant onboarding
+- partner onboarding
+- consent issuance / refresh / revoke
+- collections initiation
+- real-time payment callbacks
+- direct debit mandate / execution
+- payouts processing
+- reconciliations processing
+- disputes lifecycle
+- exceptions lifecycle
+- risk scoring
+- cashflow analytics refresh
+- rail routing and dispatch
+- audit persistence workflows
+
+==================================================
+10. MEDIATR REQUIREMENT
+==================================================
+
+Use MediatR / IMediator in the Durable Azure Function Apps for orchestration/activity communication patterns where appropriate.
+
+Recommended pattern:
+- HTTP trigger or Service Bus trigger -> orchestration start / activity dispatch
+- orchestration -> activity invocation
+- activity -> IMediator.Send(...) into Application layer commands/queries
+- Application handlers execute business use cases
+- Infrastructure implements side effects
+
+If you add MediatR pipeline behaviors, include:
+- validation behavior
+- logging behavior
+- correlation behavior
+- idempotency behavior where appropriate
+- authorization behavior where appropriate
+
+Document why direct mediator-driven business execution inside orchestrators is constrained by replay determinism concerns.
+
+==================================================
+11. SERVICE BUS REQUIREMENTS
+==================================================
+
+Create a shared Azure Service Bus namespace.
+
+Create exactly 2 queues for each Business API:
+- merchants-inbound
+- merchants-outbound
+- consents-partners-inbound
+- consents-partners-outbound
+- identity-access-consent-inbound
+- identity-access-consent-outbound
+- sme-cashflow-intelligence-inbound
+- sme-cashflow-intelligence-outbound
+- collections-inbound
+- collections-outbound
+- payouts-inbound
+- payouts-outbound
+- reconciliations-inbound
+- reconciliations-outbound
+- risk-scoring-inbound
+- risk-scoring-outbound
+- rails-inbound
+- rails-outbound
+
+Implement:
+- queue naming conventions
+- DLQ handling
+- poison message handling
+- retries/backoff
+- message envelope
+- correlation IDs
+- causation IDs
+- message versioning
+- inbox/outbox pattern where appropriate
+- idempotent consumers
+
+Routing rules:
+- business APIs communicate with Rails via Service Bus messaging
+- publishing/enqueue operations are exposed through APIM-controlled internal endpoints or an APIM-fronted messaging gateway pattern
+- trigger-based consumption remains direct from Service Bus using managed identity
+- OLTP + Audit Store subscribes to appropriate inbound/outbound queues as needed
+
+==================================================
+12. CANONICAL DATA MODEL / RAILS
+==================================================
+
+Create canonical internal models for:
+- Party
+- Merchant
+- Customer
+- AccountReference
+- ConsentContext
+- PaymentInstruction
+- PaymentPurpose
+- RemittanceData
+- RoutingContext
+- RoutingDecision
+- RailCapability
+- RailRequest
+- RailResponse
+- PaymentStatus
+- SettlementRecord
+- ReconciliationItem
+- DisputeCase
+- ExceptionCase
+- RiskSignal
+- AuditEvent
+- ExternalReferenceSet
+- IdempotencyContext
+- ErrorEnvelope
+
+Rules:
+- upstream modules remain rail-agnostic
+- rails-specific schemas stay in adapter layer
+- explicit mapping for:
+  - Canonical <-> NPS ISO 20022
+  - Canonical <-> Legacy NIP / SOAP-compatible rail
+  - Canonical <-> core banking/provider APIs
+
+Implement:
+- Rail Selection engine
+- routing policy engine
+- NPS adapter
+- legacy NIP adapter
+- SOAP-capable transport seam
+- provider API adapter
+- routing decision persistence
+- fallback reason logging
+- routing auditability
+
+Before implementing downstream rail contracts:
+- research and summarize the relevant current CBN Open Banking guidance
+- research and summarize the relevant public NIBSS NPS / NIP capabilities and assumptions
+- clearly distinguish what is verified from public documentation versus what is assumed and abstracted behind interfaces
+
+==================================================
+13. DATA / INFRASTRUCTURE REQUIREMENTS
+==================================================
+
+Infrastructure projects must include:
+- SQL access (code-first for new module-owned schemas)
+- Cosmos DB access and management
+- Blob Storage access and management
+- Table Storage access and management
+- Service Bus clients / abstractions
+- Key Vault clients
+- pgp encryption service
+- hashing service
+- digital signing and verification service
+- QR Code service (for generating, verifying, etc QR codes)
+- Redis caching service (for cache strategies and to cache QR code tickets with short TTL where they expire and get auto-removed from cache afterwards)
+- App Insights / Monitor hooks
+- OpenTelemetry hooks
+- downstream REST clients
+- downstream SOAP clients
+- mTLS certificate handling
+
+Data strategy:
+- SQL = primary relational operational store
+- Cosmos = event/workflow docs, partner/consent docs, reconciliation artifacts
+- Blob = immutable audit evidence, archived payloads, large artifacts
+- Table = idempotency, lightweight checkpoints, operational metadata
+
+==================================================
+14. TERRAFORM / LANDING ZONE MODULES
+==================================================
+
+Under /iac/terraform create reusable modules for:
+- management group / subscription assumptions docs
+- resource groups
+- naming / tagging
+- policy definitions / initiatives / assignments
+- hub-spoke VNet
+- subnets
+- NSGs
+- route tables
+- private DNS
+- private endpoints
+- APIM External
+- APIM Internal
+- each Function App
+- each Function App storage account
+- Service Bus namespace + queues
+- Key Vault
+- Cosmos DB
+- Log Analytics
+- App Insights
+- Monitor diagnostic settings
+- alert rules
+- action groups
+- managed identities
+- role assignments
+- SQL private endpoint integration assumptions
+- Front Door / WAF assumptions where modeled
+
+Every major resource must have:
+- diagnostics settings
+- tags
+- RBAC
+- policy compliance consideration
+- README documentation
+
+==================================================
+15. ALERTING / MONITORING REQUIREMENTS
+==================================================
+
+IaC must include Terraform modules for:
+- App Insights
+- Log Analytics
+- Azure Monitor
+- action groups
+- metric alerts
+- scheduled query alerts
+
+Create alert examples for:
+- Function App failures
+- Durable orchestration failures
+- Service Bus DLQ growth
+- queue backlog age/depth
+- APIM 5xx spikes
+- APIM latency
+- Key Vault failures
+- Cosmos throttling
+- Storage failures
+- suspicious auth failures
+- high-severity app exceptions
+- missing heartbeat / health signals
+
+==================================================
+16. IDENTITY / AUTH / CONSENT MODULE
+==================================================
+
+Build the Identity + Authorization + mTLS + Consent Service as part of this solution.
+
+This module should provide:
+- identity abstractions
+- authorization policy abstractions
+- SME/MICRO-MERCHANT, partner/client registrations
+- consent issuance
+- consent revocation
+- consent renewal / expiry handling
+- mTLS trust material abstraction
+- token validation abstraction
+- role / permission model
+- audit trail for consent lifecycle
+- support for delegated third-party access patterns
+
+Do not assume a public UI for this service.
+Backend only.
+
+You may:
+- model external IdP integration seams where appropriate
+- keep concrete identity provider coupling abstracted
+
+==================================================
+17. SECURITY-FIRST DESIGN
+==================================================
+
+This is regulated banking software. Security is non-negotiable.
+
+Implement security-first by design:
+- private networking for all backend workloads
+- no direct public backend exposure
+- ingress only through approved APIM path
+- Managed Identity wherever possible
+- Key Vault for secrets / keys / cert refs
+- mTLS support where required
+- private endpoints for SQL, Cosmos, Storage, Key Vault
+- strict subnet isolation
+- no secrets in code or appsettings
+- options validation
+- input validation everywhere
+- output minimization
+- PII classification strategy
+- field-level encryption
+- tamper-evident audit records
+- role-based authorization abstractions
+- replay protection
+- idempotency
+- certificate rotation support
+- key rotation support
+- no logging of secrets, tokens, or raw PII
+- secure defaults
+- defensive error handling
+- anti-corruption boundaries around all downstream systems
+
+Create:
+- threat model summary
+- secure coding checklist
+- PII handling notes
+- audit strategy notes
+- non-repudiation-oriented logging guidance
+- sample authorization policy definitions
+
+==================================================
+18. TESTING REQUIREMENTS
+==================================================
+
+Create:
+- unit tests
+- integration tests
+- architecture tests
+- contract tests
+- security tests
+- frontend test scaffolding
+- Terraform validation / lint / formatting guidance
+- policy compliance validation notes
+
+Use:
+- xUnit
+- FluentAssertions
+- NSubstitute or Moq
+- Testcontainers where practical
+- Azurite where appropriate
+- documented Cosmos and Service Bus integration test strategy
+
+==================================================
+19. DOCUMENTATION REQUIREMENTS
+==================================================
+
+Create:
+- root README
+- architecture README
+- platform / landing zone README
+- Azure Policy compliance README
+- network topology README
+- backend solution README
+- frontend README
+- deployment README
+- threat model summary
+- security notes
+- local development guide
+- runbook notes
+- known assumptions / limitations
+
+==================================================
+20. OUTPUT AND EXECUTION BEHAVIOR
+==================================================
+
+Start with:
+1. summarize your understanding
+2. list assumptions
+3. list .NET 9 + isolated worker + Durable Functions caveats
+4. list the APIM/Service Bus assumption explicitly
+5. generate the Terraform-first implementation plan
+6. implement Terraform landing zone and policy modules first
+7. scaffold backend next
+8. build one vertical slice next:
+   Collections -> APIM internal ingress -> Service Bus -> Durable workflow -> Rails -> persistence -> tests
+9. replicate pattern across modules
+10. scaffold and build frontend/mobile
+11. complete docs
+12. summarize what was created and remaining work
+
+If you are unclear on any area:
+- pause
+- ask concise targeted questions
+- then continue
+
+==================================================
+21. IMPORTANT DO NOTS
+==================================================
+
+Do NOT:
+- bypass Azure Policy requirements
+- expose private backend services publicly
+- put business logic in triggers
+- leak rail schemas into upstream modules
+- hardcode secrets
+- ignore replay-safe Durable rules
+- skip tests
+- create shallow demo code
+- ignore alerting and diagnostics
+- assume APIM can literally proxy Service Bus trigger consumption
+- hide compatibility issues
+

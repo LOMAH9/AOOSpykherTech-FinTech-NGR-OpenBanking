@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\obj\**;**\bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- Azure Functions Worker SDK generates an obj/WorkerExtensions.csproj with explicit package versions. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'WorkerExtensions'">
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- Keep build output paths below MAX_PATH across long module names on Windows. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'WorkerExtensions'">
+    <_ProjectParentDirName>$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName('$(MSBuildProjectDirectory)'))))</_ProjectParentDirName>
+    <_ProjectPathKeyRaw>$(MSBuildProjectName)_$(_ProjectParentDirName)</_ProjectPathKeyRaw>
+    <_ProjectPathKey>$([System.Text.RegularExpressions.Regex]::Replace('$(_ProjectPathKeyRaw)', '[^A-Za-z0-9_-]', '_'))</_ProjectPathKey>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).obj\$(_ProjectPathKey)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory).bin\$(_ProjectPathKey)\</BaseOutputPath>
+  </PropertyGroup>
+
+  <!-- Keep generated WorkerExtensions paths short to avoid Windows MAX_PATH build failures. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Functions'">
+    <ExtensionsCsProjDirectory>$(MSBuildThisFileDirectory).we\$(_ProjectPathKey)\</ExtensionsCsProjDirectory>
+  </PropertyGroup>
+</Project>
